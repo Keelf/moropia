@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>moropia page's</title>
+  <style>
+    /* 기존 1챕터 스타일 유지 */
+    .background-image {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      z-index: -1;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    body, html {
+      margin: 0; padding: 0;
+      font-family: 'Noto Sans KR', sans-serif;
+      color: #000;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-container {
+      margin-top: 10vh;
+      text-align: center;
+      z-index: 1;
+    }
+
+    .logo-container img {
+      width: 700px;
+      height: 700px;
+      object-fit: contain;
+      user-select: none;
+    }
+
+    nav {
+      margin-bottom: 40px;
+      text-align: center;
+      z-index: 1;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      font-weight: 700;
+      font-size: 1.6rem;
+      margin: 0 20px;
+      cursor: pointer;
+      color: black;
+      transition: color 0.3s ease;
+      user-select: none;
+    }
+
+    nav button:hover {
+      color: #2563eb;
+    }
+
+    nav button:focus {
+      outline: none;
+      text-decoration: underline;
+    }
+
+    .menu-icon {
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      z-index: 15;
+      width: 50px;
+      height: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .menu-icon div {
+      height: 6px;
+      background-color: rgb(255, 255, 255);
+      border-radius: 2px;
+      transition: background-color 0.3s ease;
+    }
+
+    .menu-icon:hover div {
+      background-color: #2563eb;
+    }
+
+    /* ===== 2챕터 스타일 ===== */
+    #chapter2 {
+      position: relative;
+      padding: 60px 20px 80px 20px;
+      max-width: 1200px;
+      margin: 80px auto 80px auto;
+      box-sizing: border-box;
+      user-select: text;
+      overflow: hidden;
+      z-index: 1;
+      border-radius: 12px;
+      box-shadow: 10px 4px 12px rgb(255, 255, 255);
+      background-color: rgb(255, 255, 255, 0.5);
+    }
+
+    #chapter2 .chapter2-background {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.5;
+      pointer-events: none;
+      user-select: none;
+      border-radius: 12px;
+      z-index: 10;
+    }
+
+    .chapter2-top {
+      position: relative;
+      display: flex;
+      gap: 40px;
+      align-items: center;
+      margin-bottom: 50px;
+      flex-wrap: wrap;
+      z-index: 1;
+    }
+
+    .chapter2-top .left-image {
+      flex: 1 1 400px;
+      max-width: 600px;
+    }
+
+    .chapter2-top .left-image img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      user-select: none;
+      position: relative;
+      z-index: 1;
+    }
+
+    .chapter2-top .right-text {
+      flex: 1 1 300px;
+      font-size: 1.3rem;
+      line-height: 1.6;
+      color: #333;
+      user-select: text;
+      position: relative;
+      z-index: 1;
+    }
+
+    .chapter2-bottom {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      z-index: 1;
+    }
+
+    .chapter2-bottom .image-item {
+      flex: 1 1 30%;
+      max-width: 32%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      user-select: none;
+      margin-bottom: 20px;
+    }
+
+    .chapter2-bottom .image-item img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+      margin-bottom: 12px;
+      user-select: none;
+      position: relative;
+      z-index: 1;
+    }
+
+    .chapter2-bottom .image-item .caption {
+      font-size: 1rem;
+      color: #444;
+      text-align: center;
+      line-height: 1.4;
+      user-select: text;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== 3챕터 스타일 ===== */
+    #chapter3 {
+      position: relative;
+      max-width: 1000px;
+      margin: 40px auto 40px auto;
+      padding: 40px 20px;
+      box-sizing: border-box;
+      border-radius: 12px;
+      user-select: text;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+    }
+
+    #chapter3 .small-images {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 500px;
+      align-items: center;
+    }
+
+    /* 기본 스타일 초기화 */
+    #chapter3 .small-image-item {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0; /* 기본 마진 초기화 */
+    }
+
+    #chapter3 .small-image-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    #chapter3 .small-image-item .caption {
+      padding: 12px 0;
+      font-size: 1.1rem;
+      color: #555;
+      text-align: center;
+      user-select: text;
+      width: 50%;
+      box-sizing: border-box;
+    }
+
+    /* 개별 이미지별 위아래 간격 조절 */
+    #chapter3 .small-image-item.image-item-1 {
+      margin-top: 200px;
+      margin-bottom: 0px;
+    }
+
+    #chapter3 .small-image-item.image-item-2 {
+      width: 60%;
+      margin-top: -185px;
+      margin-bottom: 10px;
+      margin-right: -20px;
+      
+    }
+
+    /* 반응형 */
+    @media (max-width: 600px) {
+      #chapter3 {
+        padding: 20px 10px;
+      }
+      #chapter3 .small-images {
+        max-width: 100%;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1챕터 배경 이미지 -->
+  <img class="background-image" src="img\back1.png" alt="배경 이미지" />
+
+  <div class="logo-container">
+    <img src="img\moro main rogo.png" alt="메인 로고" />
+  </div>
+
+  <!-- 왼쪽 상단 세로줄 3개 메뉴 아이콘 -->
+  <div class="menu-icon" title="메뉴" onclick="alert('메뉴 아이콘 클릭')">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+
+  <nav>
+    <button onclick="window.open('https://example.com/illustration', '_blank')">일러스트</button>
+    <button onclick="window.open('https://example.com/animation', '_blank')">애니메이션</button>
+    <button onclick="window.open('https://example.com/character', '_blank')">캐릭터</button>
+    <button onclick="window.open('https://example.com/poster', '_blank')">포스터</button>
+    <button onclick="window.open('https://example.com/product', '_blank')">상품</button>
+  </nav>
+
+  <!-- 2챕터 -->
+  <section id="chapter2">
+    <!-- 배경 이미지 -->
+    
+
+    <div class="chapter2-top">
+      <div class="left-image">
+        <img src="img\moro main pro.png" alt="왼쪽 큰 이미지" />
+      </div>
+      <div class="right-text">
+        <p>
+         <font size="6">이름:<strong> 모로</strong><br><br></font><font size="4">전화번호
+          <br>010 - XXXX - X0X0<br><br>이메일<br>mr00XX@qmail.com
+          </font><br><br><img src="img\you.png" alt="유튜브" width="100" height="100"/>
+                 <img src="img\in.png" alt="인스타" width="100" height="100"/>
+                 <img src="img\xx.jpg" alt="트위터" width="100" height="100"/>
+        </p>
+      </div>
+    </div>
+
+    <div class="chapter2-bottom">
+      <div class="image-item">
+        <img src="img\sang cu.png" alt="이미지 1" />
+        <div class="caption"><strong>모로 쿠션</strong></div>
+      </div>
+      <div class="image-item">
+        <img src="img\sang hat.png" alt="이미지 2" />
+        <div class="caption"><strong>모로 버킷햇</strong></div>
+      </div>
+      <div class="image-item">
+        <img src="img\sang pin.png" alt="이미지 3" />
+        <div class="caption"><strong>모로 핀버튼</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3챕터 -->
+  <section id="chapter3">
+    <div class="small-images">
+      <div class="small-image-item image-item-1">
+        <img src="img\rogo back.png" alt="3챕터 작은 이미지 1"/>
+      </div>
+      <div class="small-image-item image-item-2">
+        <img src="img\moro rogo.png" alt="3챕터 작은 이미지 2" />
+      </div>
+    </div>
+  </section>
+</body>
+</html>
